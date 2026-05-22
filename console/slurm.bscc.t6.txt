@@ -1,0 +1,18 @@
+#!/bin/bash
+#SBATCH -J LNO327-CDMFT-nfl
+#SBATCH -p batch
+#SBATCH -N 1 --ntasks-per-node 64
+#SBATCH -o out.%j
+#SBATCH -e err.%j
+#SBATCH --time=48:00:00
+#SBATCH --reservation=yc_reservation
+
+module load intel/oneapi-2023
+module load oneapi-2023/libxc-5.1.0
+
+export OMP_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export FI_PROVIDER=verbs
+export UCX_NET_DEVICES=mlx5_0:1
+
+mpirun -n 64 ./console/exe
